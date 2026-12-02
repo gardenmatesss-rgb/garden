@@ -1425,13 +1425,23 @@ body.private-mode div[class*="foto-ph"]{display:flex!important}
 const SCRIPT='https://script.google.com/macros/s/AKfycbyvydOrL5B__INDYiSGW4qxE44omBP5qtYajnnjE3XOR8pVvb589gB_M5x5gwQMmtGO/exec';
 let allP=[],currentMatchIdx=null,SESSION_TOKEN=null;
 
+// Helper para todos los POST al script — sin redirect:follow, con Content-Type correcto
+async function scriptPost(payload){
+  const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+  return r.json();
+}
+async function scriptGet(params){
+  const qs=Object.entries(params).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  const r=await fetch(SCRIPT+'?'+qs);
+  return r.json();
+}
+
 // Estado en memoria
 let STATE={matches:[],pendientes:[],historial:{}};
 
 async function syncMatches(){
   try{
-    const r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'getMatches',token:SESSION_TOKEN}),redirect:'follow'});
-    const d=await r.json();
+    const d=await scriptPost({action:'getMatches',token:SESSION_TOKEN});
     if(d.ok){
       // Separar pendientes de matches confirmados — normalizar IDs y status
       const todos=(d.matches||[]).map(m=>({
@@ -1455,8 +1465,7 @@ async function syncMatches(){
 }
 async function syncDescartes(){
   try{
-    const r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'getDescartes',token:SESSION_TOKEN}),redirect:'follow'});
-    const d=await r.json();
+    const d=await scriptPost({action:'getDescartes',token:SESSION_TOKEN});
     if(d.ok) _sugDescartados=d.descartes||[];
   }catch(e){}
 }
@@ -1464,16 +1473,11 @@ async function setEstado(id,estado){
   // Actualiza en memoria el perfil correspondiente
   const p=allP.find(x=>(x.id||String(x._idx))===id);
   if(p)p.estado=estado;
-  try{
-    const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'setEstado',token:SESSION_TOKEN,id,estado})});
-    const d=await r.json().catch(()=>({}));
-    if(d.ok===false){alert('Error al guardar estado: '+(d.error||'desconocido'));}
-  }catch(e){alert('Error de red al guardar estado: '+e.message);}
+  try{await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'setEstado',token:SESSION_TOKEN,id,estado}),redirect:'follow'});}catch(e){}
 }
 async function saveMatchRemoto(m){
   try{
-    const r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'saveMatch',token:SESSION_TOKEN,match:m})});
-    const d=await r.json();
+    const d=await scriptPost({action:'saveMatch',token:SESSION_TOKEN,match:m});
     if(d.ok&&d.id)m.id=d.id;
   }catch(e){}
 }
@@ -1507,8 +1511,7 @@ async function doLogin(){
   const btn=document.querySelector('.login-submit');
   btn.textContent='Entrando...';btn.disabled=true;
   try{
-    const r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'login',user,pass}),redirect:'follow'});
-    const d=await r.json();
+    const d=await scriptPost({action:'login',user,pass});
     if(d.ok&&d.token){
       SESSION_TOKEN=d.token;
       sessionStorage.setItem('gm_token',d.token);
@@ -1670,8 +1673,7 @@ function showPage(n,btn){
 
 async function loadProfiles(){
   try{
-    const r=await fetch(SCRIPT+'?action=getProfiles&token='+SESSION_TOKEN,{redirect:'follow'});
-    const d=await r.json();
+    const d=await scriptGet({action:'getProfiles',token:SESSION_TOKEN});
     if(d.error==='Sesion invalida'){logout();return;}
     allP=(d.profiles||[]).map((p,i)=>{
       // Normalizar URL de foto para mostrar inline
@@ -2109,8 +2111,7 @@ async function saveEdit(){
   const btn=document.querySelector('#ovEdit .btn-gold');
   if(btn){btn.textContent='Guardando...';btn.disabled=true;}
   try{
-    const resp=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'updateProfile',token:SESSION_TOKEN,id:p.id,rowNum:p._rowNum,profile:u}),redirect:'follow'});
-    const data=await resp.json().catch(()=>({}));
+    const data=await scriptPost({action:'updateProfile',token:SESSION_TOKEN,id:p.id,rowNum:p._rowNum,profile:u}).catch(()=>({}));
     if(data&&data.ok===false){alert('Error al guardar: '+(data.error||'desconocido'));}
     else if(data&&data.foto){allP[editIdx].foto=data.foto;}
   }catch(e){console.error('saveEdit error',e);alert('Error de red al guardar.');}
@@ -2479,7 +2480,7 @@ async function saveNuevoPerfil(){
     notasExtra:gv('np-notas')||''
   };
   try{
-    await fetch(SCRIPT,{method:'POST',body:JSON.stringify(datos),redirect:'follow'});
+    await scriptPost(datos);
     closeOv('ovNuevo');
     setTimeout(()=>loadProfiles(),1500);
   }catch(e){alert('Error al guardar: '+e.message);}
@@ -3350,7 +3351,7 @@ async function descartarPendiente(pendId){
   // Sin rastro: sacar de pendientes y borrar del Sheet mandando status 'Borrado'
   STATE.pendientes=STATE.pendientes.filter(x=>x.id!==pendId);
   // Guardar con status especial que no aparece en historial ni búsquedas
-  try{await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'saveMatch',token:SESSION_TOKEN,match:{id:pendId,idH:p.idH,nameH:p.nameH,idM:p.idM,nameM:p.nameM,status:'Borrado',notes:'',contactoH:'',contactoM:'',fecha:p.fecha}}),redirect:'follow'});}catch(e){}
+  try{await scriptPost({action:'saveMatch',token:SESSION_TOKEN,match:{id:pendId,idH:p.idH,nameH:p.nameH,idM:p.idM,nameM:p.nameM,status:'Borrado',notes:'',contactoH:'',contactoM:'',fecha:p.fecha}});}catch(e){}
   updateStats();renderPendientes();
 }
 
@@ -3912,8 +3913,7 @@ function ctxVerNotas(){
 /* ---- CARGA / RENDER ---- */
 async function notasSync(){
   try{
-    var r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'getNotas',token:SESSION_TOKEN}),redirect:'follow'});
-    var d=await r.json();
+    var d=await scriptPost({action:'getNotas',token:SESSION_TOKEN});
     if(d.ok){_notasCache=(d.notas||[]);_notasLoaded=true;}
   }catch(e){console.warn('Error cargando notas',e);}
 }
@@ -3992,8 +3992,7 @@ async function notaModalGuardar(){
     ts:Date.now()
   };
   try{
-    var r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'saveNota',token:SESSION_TOKEN,nota:nota}),redirect:'follow'});
-    var d=await r.json();
+    var d=await scriptPost({action:'saveNota',token:SESSION_TOKEN,nota:nota});
     if(!d.ok){alert('Error al guardar: '+(d.error||'desconocido'));return;}
   }catch(e){alert('Error de red al guardar la nota.');return;}
   _notasCache.unshift(nota);
@@ -4028,8 +4027,7 @@ async function notaModalActualizar(){
   if(!n)return;
   n.texto=texto;n.tag=tag;n.ts=Date.now();
   try{
-    var r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'saveNota',token:SESSION_TOKEN,nota:n,editar:true}),redirect:'follow'});
-    var d=await r.json();
+    var d=await scriptPost({action:'saveNota',token:SESSION_TOKEN,nota:n,editar:true});
     if(!d.ok){alert('Error al actualizar: '+(d.error||'?'));return;}
   }catch(e){alert('Error de red.');return;}
   // Restaurar botón
@@ -4044,8 +4042,7 @@ async function notaModalActualizar(){
 async function notaEliminar(id){
   if(!confirm('¿Eliminar esta nota?'))return;
   try{
-    var r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'deleteNota',token:SESSION_TOKEN,notaId:id}),redirect:'follow'});
-    var d=await r.json();
+    var d=await scriptPost({action:'deleteNota',token:SESSION_TOKEN,notaId:id});
     if(!d.ok){alert('Error al eliminar.');return;}
   }catch(e){alert('Error de red.');return;}
   _notasCache=_notasCache.filter(function(n){return n.id!==id;});
@@ -4077,8 +4074,8 @@ async function mostrarToastEventos(){
     var ymdM=manana.getFullYear()+'-'+(manana.getMonth()+1).toString().padStart(2,'0')+'-'+manana.getDate().toString().padStart(2,'0');
 
     var [rH,rM]=await Promise.all([
-      fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'getEventos',token:SESSION_TOKEN,vista:'day',fecha:ymd}),redirect:'follow'}).then(r=>r.json()),
-      fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'getEventos',token:SESSION_TOKEN,vista:'day',fecha:ymdM}),redirect:'follow'}).then(r=>r.json())
+      scriptPost({action:'getEventos',token:SESSION_TOKEN,vista:'day',fecha:ymd}),
+      scriptPost({action:'getEventos',token:SESSION_TOKEN,vista:'day',fecha:ymdM})
     ]);
 
     var evHoy=(rH.ok?rH.eventos:[]).slice(0,3);
@@ -4137,8 +4134,7 @@ async function calCargarEventos(){
   if(noAuth)noAuth.style.display='none';
   try{
     var ymd=_calFecha.getFullYear()+'-'+(_calFecha.getMonth()+1).toString().padStart(2,'0')+'-'+_calFecha.getDate().toString().padStart(2,'0');
-    var r=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'getEventos',token:SESSION_TOKEN,vista:_calVista,fecha:ymd}),redirect:'follow'});
-    var d=await r.json();
+    var d=await scriptPost({action:'getEventos',token:SESSION_TOKEN,vista:_calVista,fecha:ymd});
     if(d.ok){
       // Normalizar formato para ser compatible con el renderer
       _calEventos=(d.eventos||[]).map(function(ev){
