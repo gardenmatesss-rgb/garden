@@ -1464,7 +1464,11 @@ async function setEstado(id,estado){
   // Actualiza en memoria el perfil correspondiente
   const p=allP.find(x=>(x.id||String(x._idx))===id);
   if(p)p.estado=estado;
-  try{await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'setEstado',token:SESSION_TOKEN,id,estado}),redirect:'follow'});}catch(e){}
+  try{
+    const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'setEstado',token:SESSION_TOKEN,id,estado})});
+    const d=await r.json().catch(()=>({}));
+    if(d.ok===false){alert('Error al guardar estado: '+(d.error||'desconocido'));}
+  }catch(e){alert('Error de red al guardar estado: '+e.message);}
 }
 async function saveMatchRemoto(m){
   try{
@@ -2016,6 +2020,7 @@ async function approveP(idx){
   const p=allP[idx];
   await setEstado(p.id||String(idx),'aprobado');
   updateStats();renderProfiles();renderRecent();renderPend();
+  if(document.getElementById('pendSection')&&document.getElementById('pendSection').closest('.page')?.classList.contains('active'))renderPend();
 }
 async function rejectP(idx){
   if(!confirm('Rechazar este perfil?'))return;
