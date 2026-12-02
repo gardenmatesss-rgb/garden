@@ -1422,7 +1422,7 @@ body.private-mode div[class*="foto-ph"]{display:flex!important}
 </div>
 
 <script>
-const SCRIPT='https://script.google.com/macros/s/AKfycbzdC5nCbTFDXt5A-5mmYI14LP5NLElKacSUZUSoieH-wu_QF-hNW2OfjP9I87BpKw/exec';
+const SCRIPT='https://script.google.com/macros/s/AKfycbwSKDrZzB6AbZwOlK-7TiC-I6phdHDE7_J8qZ3Xwncgkz1ozedExtbJ1rNB5CMDsQ3I/exec';
 let allP=[],currentMatchIdx=null,SESSION_TOKEN=null;
 
 // Estado en memoria
@@ -2030,7 +2030,8 @@ function selO(opts,val){const nv=normStr(val);return'<option value="">—</optio
 
 let editIdx=null;
 function openEdit(idx){
-  editIdx=idx;efFotoData=null;const p=allP[idx];
+  efFotoData=null;
+  editIdx=idx;const p=allP[idx];
   const{falt}=calcComp(p);const fk=new Set(falt.map(f=>f.k));
   const mc=(k)=>fk.has(k)?'ef-field missing':'ef-field';
   document.getElementById('emName').textContent=`Editar - ${p.nombre||''}`;
@@ -2048,14 +2049,13 @@ function openEdit(idx){
     <div class="ef-field"><label>Barrio</label><input id="ef-barrio" value="${p.barrioZona||''}"></div>
     <div class="${mc('altura')}"><label>Altura</label><select id="ef-altura">${selO(['Bajo/a','Mediano/a','Alto/a'],p.altura)}</select></div>
     <div class="ef-field ef-full"><label>Foto</label>
-      <div style="display:flex;gap:12px;align-items:flex-start;margin-top:4px">
-        <div id="efFotoPh" onclick="document.getElementById('efFotoInput').click()" style="width:80px;height:80px;border-radius:10px;background:var(--gray-100);border:2px dashed var(--gray-200);display:${p.foto?'none':'flex'};align-items:center;justify-content:center;font-size:28px;color:var(--gray-400);cursor:pointer;flex-shrink:0;transition:border-color .15s">+</div>
-        <img id="efFotoPreview" src="${p.foto||''}" onclick="document.getElementById('efFotoInput').click()" style="width:80px;height:80px;border-radius:10px;object-fit:cover;border:2px solid var(--gray-200);display:${p.foto?'block':'none'};cursor:pointer;flex-shrink:0">
-        <input type="file" id="efFotoInput" accept="image/*" style="display:none" onchange="previewEfFoto(this)">
-        <input type="hidden" id="ef-foto" value="${p.foto||''}">
-        <div style="display:flex;flex-direction:column;gap:4px;padding-top:4px">
-          <span style="font-size:11px;color:var(--gray-500)">Clic para cambiar la foto</span>
-          ${p.foto?'<button type="button" onclick="clearEfFoto()" style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;text-align:left;padding:0">✕ Quitar foto</button>':''}
+      <div style="display:flex;gap:12px;align-items:center;margin-top:4px">
+        <div id="ef-foto-ph" onclick="document.getElementById('ef-foto-input').click()" style="width:60px;height:60px;background:var(--gray-100);border-radius:8px;display:${p.foto?'none':'flex'};align-items:center;justify-content:center;font-size:24px;cursor:pointer;border:2px dashed var(--gray-300);flex-shrink:0">+</div>
+        <img id="ef-foto-prev" src="${p.foto||''}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0;display:${p.foto?'block':'none'};cursor:pointer;" onclick="document.getElementById('ef-foto-input').click()">
+        <input type="file" id="ef-foto-input" accept="image/*" style="display:none" onchange="previewEfFoto(this)">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:12px;color:var(--gray-500)">${p.foto?'Foto actual. Elegí otra para reemplazarla.':'Elegí una imagen para subir.'}</span>
+          <button type="button" onclick="document.getElementById('ef-foto-input').click()" style="font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid var(--gray-300);background:var(--gray-50);cursor:pointer;width:fit-content">${p.foto?'Cambiar foto':'Subir foto'}</button>
         </div>
       </div>
     </div>
@@ -2096,55 +2096,22 @@ function openEdit(idx){
   openOv('ovEdit');
 }
 function gv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
-let efFotoData=null; // {data, mimeType, nombre} si se subió nueva foto
-function previewEfFoto(input){
-  const file=input.files[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=function(e){
-    efFotoData={data:e.target.result.split(',')[1],mimeType:file.type,nombre:file.name};
-    const ph=document.getElementById('efFotoPh');
-    const prev=document.getElementById('efFotoPreview');
-    if(ph)ph.style.display='none';
-    if(prev){prev.src=e.target.result;prev.style.display='block';}
-  };
-  reader.readAsDataURL(file);
-}
-function clearEfFoto(){
-  efFotoData=null;
-  const ph=document.getElementById('efFotoPh');
-  const prev=document.getElementById('efFotoPreview');
-  const hidden=document.getElementById('ef-foto');
-  if(ph)ph.style.display='flex';
-  if(prev){prev.src='';prev.style.display='none';}
-  if(hidden)hidden.value='';
-  const inp=document.getElementById('efFotoInput');
-  if(inp)inp.value='';
-}
 async function saveEdit(){
   const p=allP[editIdx];
-  // fotoActual: siempre string URL (nunca objeto). Si allP tiene un objeto guardado localmente, lo ignoramos.
-  const fotoActualStr=typeof allP[editIdx].foto==='string'?allP[editIdx].foto:'';
-  const fotoHidden=gv('ef-foto'); // string URL del hidden input
-  const fotoActual=fotoHidden||fotoActualStr;
-  const u={nombre:gv('ef-nombre'),edad:gv('ef-edad'),sexo:gv('ef-sexo'),estadoCivil:gv('ef-estado'),hijos:gv('ef-hijos'),hijosDetalle:gv('ef-hijosD'),nacionalidad:gv('ef-nac'),paisResidencia:gv('ef-pais'),regionProvincia:gv('ef-region'),barrioZona:gv('ef-barrio'),altura:gv('ef-altura'),foto:efFotoData||fotoActual,contactoNombre:gv('ef-cNombre'),contactoWhatsapp:gv('ef-cWA'),abuelaMaterna:gv('ef-abuela'),orientacionReligiosa:gv('ef-relig'),ascendencia:gv('ef-asc'),kashrut:gv('ef-kash'),shabat:gv('ef-shab'),baalTeshuva:gv('ef-bt'),converso:gv('ef-conv'),antecedentesFamilia:gv('ef-ant'),templo:gv('ef-templo'),estudioDeTora:gv('ef-tora'),kipa:gv('ef-kipa'),tseniut:gv('ef-tsen'),cubrePelo:gv('ef-pelo'),refRabNombre:gv('ef-refRabNombre'),refRabTel:gv('ef-refRabTel'),profesion:gv('ef-prof'),universidad:gv('ef-univ'),idiomas:gv('ef-idiomas').split(',').map(s=>s.trim()).filter(Boolean),planAlia:gv('ef-alia'),edadDesde:gv('ef-eD'),edadHasta:gv('ef-eH'),abiertoHijos:gv('ef-abhijos'),orientacionBuscada:gv('ef-ob').split(',').map(s=>s.trim()).filter(Boolean),buscaTseniut:gv('ef-buscaTsen'),buscaCubrePelo:gv('ef-buscaPelo'),relocate:gv('ef-relocate'),dealbreakers:gv('ef-deal'),personaIdeal:gv('ef-ideal'),notasExtra:gv('ef-notas')};
-  // actualizar local: si hay foto nueva, mantener URL previa hasta que el backend responda con la definitiva
-  Object.assign(allP[editIdx],{...u,foto:fotoActual});
+  const fotoExistente=typeof p.foto==='string'?p.foto:'';
+  const u={nombre:gv('ef-nombre'),edad:gv('ef-edad'),sexo:gv('ef-sexo'),estadoCivil:gv('ef-estado'),hijos:gv('ef-hijos'),hijosDetalle:gv('ef-hijosD'),nacionalidad:gv('ef-nac'),paisResidencia:gv('ef-pais'),regionProvincia:gv('ef-region'),barrioZona:gv('ef-barrio'),altura:gv('ef-altura'),foto:efFotoData||fotoExistente,contactoNombre:gv('ef-cNombre'),contactoWhatsapp:gv('ef-cWA'),abuelaMaterna:gv('ef-abuela'),orientacionReligiosa:gv('ef-relig'),ascendencia:gv('ef-asc'),kashrut:gv('ef-kash'),shabat:gv('ef-shab'),baalTeshuva:gv('ef-bt'),converso:gv('ef-conv'),antecedentesFamilia:gv('ef-ant'),templo:gv('ef-templo'),estudioDeTora:gv('ef-tora'),kipa:gv('ef-kipa'),tseniut:gv('ef-tsen'),cubrePelo:gv('ef-pelo'),refRabNombre:gv('ef-refRabNombre'),refRabTel:gv('ef-refRabTel'),profesion:gv('ef-prof'),universidad:gv('ef-univ'),idiomas:gv('ef-idiomas').split(',').map(s=>s.trim()).filter(Boolean),planAlia:gv('ef-alia'),edadDesde:gv('ef-eD'),edadHasta:gv('ef-eH'),abiertoHijos:gv('ef-abhijos'),orientacionBuscada:gv('ef-ob').split(',').map(s=>s.trim()).filter(Boolean),buscaTseniut:gv('ef-buscaTsen'),buscaCubrePelo:gv('ef-buscaPelo'),relocate:gv('ef-relocate'),dealbreakers:gv('ef-deal'),personaIdeal:gv('ef-ideal'),notasExtra:gv('ef-notas')};
+  Object.assign(allP[editIdx],u);
   const btn=document.querySelector('#ovEdit .btn-gold');
   if(btn){btn.textContent='Guardando...';btn.disabled=true;}
-  let guardadoOk=false;
   try{
-    let body;
-    try{body=JSON.stringify({action:'updateProfile',token:SESSION_TOKEN,id:p.id,rowNum:p._rowNum,profile:u});}
-    catch(e2){console.error('stringify error',e2);alert('Error al preparar los datos: '+e2.message);if(btn){btn.textContent='Guardar cambios';btn.disabled=false;}return;}
-    const resp=await fetch(SCRIPT,{method:'POST',body,redirect:'follow'});
+    const resp=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'updateProfile',token:SESSION_TOKEN,id:p.id,rowNum:p._rowNum,profile:u}),redirect:'follow'});
     const data=await resp.json().catch(()=>({}));
     if(data&&data.ok===false){alert('Error al guardar: '+(data.error||'desconocido'));}
-    else{guardadoOk=true;if(data&&data.foto)allP[editIdx].foto=data.foto;}
-  }catch(e){console.error('saveEdit error',e);alert('Error al guardar: '+(e&&e.message?e.message:'Error de red'));}
-  if(btn){btn.textContent='Guardar cambios';btn.disabled=false;}
+    else if(data&&data.foto){allP[editIdx].foto=data.foto;}
+  }catch(e){console.error('saveEdit error',e);alert('Error de red al guardar.');}
   efFotoData=null;
-  if(guardadoOk){closeOv('ovEdit');updateStats();renderProfiles();renderRecent();}
+  if(btn){btn.textContent='Guardar cambios';btn.disabled=false;}
+  closeOv('ovEdit');updateStats();renderProfiles();renderRecent();
 }
 
 function openHist(idx){
@@ -2174,6 +2141,7 @@ function openHist(idx){
 }
 
 let npFotoData=null;
+let efFotoData=null;
 function openNuevoPerfil(){
   npFotoData=null;
   document.getElementById('npFotoPh').style.display='flex';
@@ -2397,6 +2365,18 @@ function npActualizarChips(){
   document.getElementById('npChipsPelo').style.display=esMujer?'':'none';
   document.getElementById('npChipsBuscaTsen').style.display=esHombre?'':'none';
   document.getElementById('npChipsBuscaPelo').style.display=esHombre?'':'none';
+}
+function previewEfFoto(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    efFotoData={data:e.target.result.split(',')[1],mimeType:file.type,nombre:file.name};
+    const prev=document.getElementById('ef-foto-prev');
+    if(prev){prev.src=e.target.result;prev.style.display='block';}
+    const ph=document.getElementById('ef-foto-ph');
+    if(ph)ph.style.display='none';
+  };
+  reader.readAsDataURL(file);
 }
 function previewNpFoto(input){
   const file=input.files[0];if(!file)return;
