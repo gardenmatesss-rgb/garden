@@ -50,6 +50,36 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--navy-d
 .sb-refresh:hover{color:var(--gold)}
 .sb-refresh.spinning{animation:sbspin .7s linear infinite}
 @keyframes sbspin{to{transform:rotate(360deg)}}
+/* Modo privado */
+.sb-privacy{font-size:13px;color:rgba(255,255,255,.35);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:all .14s;padding:0;display:inline-block;margin-right:.5rem}
+.sb-privacy:hover{color:var(--gold)}
+.sb-privacy.active{color:#f97316;filter:drop-shadow(0 0 4px rgba(249,115,22,.5))}
+.sb-privacy-label{font-size:9.5px;color:rgba(255,255,255,.25);letter-spacing:.04em;margin-bottom:.35rem;display:none}
+.sb-privacy-label.show{display:block}
+/* Ocultar fotos en modo privado */
+body.private-mode img.cand-foto,
+body.private-mode img.cmp-foto,
+body.private-mode img.mpl-foto,
+body.private-mode img.pm-foto,
+body.private-mode img.mc-foto,
+body.private-mode img.hist-av,
+body.private-mode img.sug-card-foto,
+body.private-mode img.sug-hero-card-foto,
+body.private-mode img.pf-foto,
+body.private-mode .pmFotoImg img,
+body.private-mode #pmFotoImg img{display:none!important}
+body.private-mode .cand-foto-ph,
+body.private-mode .cmp-foto-ph,
+body.private-mode .mpl-foto-ph,
+body.private-mode .pm-foto-ph,
+body.private-mode .mc-foto-ph,
+body.private-mode .hist-av-ph,
+body.private-mode .sug-card-foto-ph,
+body.private-mode .pf-foto-ph,
+body.private-mode .pmFotoImg .pm-foto-ph{display:flex!important}
+/* Bloquear la foto del perfil lateral (inline) */
+body.private-mode img[class*="foto"]{display:none!important}
+body.private-mode div[class*="foto-ph"]{display:flex!important}
 .main{margin-left:var(--sidebar);padding:2rem 2.5rem;min-height:100vh}
 .page{display:none}.page.active{display:block}
 .page-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin-bottom:.3rem}
@@ -177,6 +207,36 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--navy-d
 .pf{padding:5px 0;border-bottom:1px solid var(--gray-50)}
 .pf .k{font-size:9.5px;color:var(--gray-400);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .pf .v{font-size:13px;color:var(--navy-dark)}
+/* ── Observancia visual ── */
+.obs-visual{display:flex;flex-direction:column;gap:10px}
+.obs-orient-row{display:flex;flex-wrap:wrap;gap:8px}
+.obs-badges-row{display:flex;flex-wrap:wrap;gap:8px}
+.obs-badge{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:var(--gray-50);border:1px solid var(--gray-100);min-width:0}
+.obs-badge.obs-high{background:#eaf5ed;border-color:#a3d4b0}
+.obs-badge.obs-mid{background:#fdf6e3;border-color:#e8d090}
+.obs-badge.obs-low{background:#fdf0f0;border-color:#e8b0b0}
+.obs-badge.obs-relig{background:#f0f4ff;border-color:#b0c0e8;flex:1;min-width:140px}
+.obs-badge.obs-kash{background:#fdf6e3;border-color:#e8d090}
+.obs-badge.obs-shab{background:#f0f4ff;border-color:#b0c0e8}
+.obs-badge.obs-kipa{background:#f5f0ff;border-color:#c8b0e8}
+.obs-icon{font-size:20px;line-height:1;flex-shrink:0}
+.obs-info{display:flex;flex-direction:column;gap:1px;min-width:0}
+.obs-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-400)}
+.obs-val{font-size:12px;font-weight:500;color:var(--navy-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obs-pip{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px;margin-top:3px}
+/* Tseniut bars */
+.obs-tsen-row{background:var(--gray-50);border:1px solid var(--gray-100);border-radius:12px;padding:10px 12px}
+.obs-tsen-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:8px}
+.obs-tsen-items{display:flex;gap:16px;flex-wrap:wrap}
+.obs-tsen-item{display:flex;align-items:center;gap:8px}
+.obs-tsen-icon{font-size:22px}
+.tsen-bar-wrap{display:flex;flex-direction:column;gap:3px}
+.tsen-dots{display:flex;gap:4px}
+.tsen-dot{width:12px;height:12px;border-radius:50%}
+.tsen-hint{font-size:11px;font-weight:600}
+/* Ref rabínica */
+.obs-ref-row{display:flex;align-items:center;gap:10px;padding:7px 10px;background:var(--gray-50);border-radius:10px;border:1px solid var(--gray-100)}
+.obs-ref-icon{font-size:18px}
 .modal-acts{display:flex;gap:8px;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--gray-100);flex-wrap:wrap}
 .red-alert{background:var(--red-bg);border:1px solid #fcc;border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem;font-size:13px;color:var(--red);display:none}
 .red-alert.show{display:block}
@@ -297,6 +357,21 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--navy-d
 .np-extra-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-height:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease;opacity:0;pointer-events:none}
 .np-extra-panel.open{max-height:2000px;opacity:1;pointer-events:auto}
 .np-warn{font-size:11px;color:#b85c00;background:#fff8f0;border:1px solid #ffd599;border-radius:7px;padding:7px 12px;grid-column:1/-1;margin-top:4px}
+.np-chips-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.np-chips-label{font-size:10px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em}
+.np-chips{display:flex;flex-wrap:wrap;gap:6px}
+.np-chip{padding:5px 13px;border-radius:20px;border:1.5px solid var(--gray-200);font-size:12px;color:var(--gray-500);cursor:pointer;background:none;font-family:'Inter',sans-serif;transition:all .14s;white-space:nowrap}
+.np-chip:hover{border-color:var(--navy);color:var(--navy)}
+.np-chip.selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* Lista expandida (orientación religiosa / buscada) */
+.np-radio-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:5px}
+.np-radio-label{font-size:10px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em}
+.np-radio-list{display:flex;flex-wrap:wrap;gap:4px 6px}
+.np-radio-opt{display:flex;align-items:center;gap:5px;padding:4px 11px;border-radius:16px;border:1.5px solid var(--gray-200);font-size:12px;color:var(--gray-500);cursor:pointer;background:none;font-family:'Inter',sans-serif;transition:all .14s;white-space:nowrap}
+.np-radio-opt:hover{border-color:var(--navy);color:var(--navy)}
+.np-radio-opt input[type=radio]{display:none}
+.np-radio-opt.selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+.np-multi{user-select:none}
 
 /* MATCH REDISEÑADO */
 .match-result-section{margin-bottom:1.2rem}
@@ -802,9 +877,13 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--navy-d
       <button class="sb-item" onclick="showPage('calendario',this)"><span class="sb-ico">📅</span>Calendario</button>
     </nav>
     <div class="sb-foot">
+      <div class="sb-privacy-label" id="privacyLabel">MODO PRIVADO</div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
         <div class="sb-user" style="margin-bottom:0">nikisel</div>
-        <button class="sb-refresh" id="btnRefresh" onclick="refreshData()" title="Actualizar datos">↻</button>
+        <div style="display:flex;align-items:center">
+          <button class="sb-privacy" id="btnPrivacy" onclick="togglePrivacy()" title="Modo privado — ocultar fotos">🔓</button>
+          <button class="sb-refresh" id="btnRefresh" onclick="refreshData()" title="Actualizar datos">↻</button>
+        </div>
       </div>
       <button class="sb-logout" onclick="logout()">Salir</button>
     </div>
@@ -1343,7 +1422,7 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--navy-d
 </div>
 
 <script>
-const SCRIPT='https://script.google.com/macros/s/AKfycbwnwBWRA3huUZamXmlU4W1xF8Adt-vYxhVDoNPvNu_tFDkS-OOdBVwgXFyGIjc25PA/exec';
+const SCRIPT='https://script.google.com/macros/s/AKfycbzdC5nCbTFDXt5A-5mmYI14LP5NLElKacSUZUSoieH-wu_QF-hNW2OfjP9I87BpKw/exec';
 let allP=[],currentMatchIdx=null,SESSION_TOKEN=null;
 
 // Estado en memoria
@@ -1443,6 +1522,19 @@ async function doLogin(){
   btn.textContent='Entrar';btn.disabled=false;
 }
 document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+let _privateMode=false;
+function togglePrivacy(){
+  _privateMode=!_privateMode;
+  document.body.classList.toggle('private-mode',_privateMode);
+  const btn=document.getElementById('btnPrivacy');
+  const lbl=document.getElementById('privacyLabel');
+  if(btn)btn.classList.toggle('active',_privateMode);
+  if(lbl)lbl.classList.toggle('show',_privateMode);
+  // Cambiar ícono: ojo abierto vs tachado
+  if(btn)btn.textContent=_privateMode?'🔒':'🔓';
+  btn.title=_privateMode?'Modo privado activo — click para ver fotos':'Modo privado — ocultar fotos';
+}
+
 function logout(){
   SESSION_TOKEN=null;sessionStorage.removeItem('gm_token');
   document.getElementById('loginPage').style.display='flex';
@@ -1786,13 +1878,70 @@ function openProfile(idx){
       pmFotoImg.innerHTML='<div class="pm-foto-ph">&#128100;</div>';
     }
   }
-  const secs=[
-    ['Informacion personal',[['Edad',p.edad],['Sexo',p.sexo],['Estado civil',p.estadoCivil],['Hijos',p.hijos],['Detalle hijos',p.hijosDetalle],['Nacionalidad',p.nacionalidad],['Residencia',[p.paisResidencia,p.regionProvincia,p.barrioZona].filter(Boolean).join(', ')],['Altura',p.altura]]],
+  // ── Helpers para render visual de observancia ──
+  const esMujer=((p.sexo||'').toLowerCase().startsWith('f')||(p.sexo||'')==='Mujer');
+  const esHombre=((p.sexo||'').toLowerCase().startsWith('m')||(p.sexo||'')==='Masculino');
+  function obsBadge(icon,label,val,colorClass){
+    if(!val||val==='No se')return'';
+    return`<div class="obs-badge ${colorClass||''}"><span class="obs-icon">${icon}</span><div class="obs-info"><div class="obs-label">${label}</div><div class="obs-val">${val}</div></div></div>`;
+  }
+  // Kashrut — nivel visual
+  const kashLevel={Nunca:1,'En casa':2,Parcialmente:2,Siempre:3}[p.kashrut]||0;
+  const kashIcons=['','🥩','🍽️','✡️'];
+  const kashColors=['','obs-low','obs-mid','obs-high'];
+  // Shabat — nivel visual
+  const shabLevel={Nada:1,'Kidush y algunos preceptos':2,Completo:3}[p.shabat]||0;
+  const shabIcons=['','🕯️','🕍','🕯️'];
+  const shabColors=['','obs-low','obs-mid','obs-high'];
+  // Tseniut / Cubre pelo — para mujeres
+  const tsenLevel={No:1,Parcial:2,Si:3}[p.tseniut]||0;
+  const peloLevel={No:1,Parcialmente:1,Posiblemente:2,Si:3}[p.cubrePelo]||0;
+  // Buscado — para hombres
+  const bTsenLevel={No:1,Parcial:2,'Sí':3,Si:3}[p.buscaTseniut]||0;
+  const bPeloLevel={No:1,Parcialmente:1,Posiblemente:2,'Sí':3,Si:3}[p.buscaCubrePelo]||0;
+
+  function tsenBar(level,label){
+    if(!level)return'';
+    const cols=['var(--gray-200)','#e8c97e','#c5a84a','#1a6040'];
+    return`<div class="tsen-bar-wrap"><div class="obs-label">${label}</div><div class="tsen-dots">${[1,2,3].map(i=>`<div class="tsen-dot" style="background:${i<=level?cols[level]:'var(--gray-200)'}"></div>`).join('')}</div><div class="tsen-hint" style="color:${cols[level]}">${level===1?'No':level===2?'Parcial':'Sí'}</div></div>`;
+  }
+
+  const secsText=[
+    ['Informacion personal',[['Edad',p.edad],['Estado civil',p.estadoCivil],['Hijos',p.hijos],['Detalle hijos',p.hijosDetalle],['Nacionalidad',p.nacionalidad],['Residencia',[p.paisResidencia,p.regionProvincia,p.barrioZona].filter(Boolean).join(', ')],['Altura',p.altura]]],
     ['Contacto',[['Registrado por',p.contactoNombre],['WhatsApp',p.contactoWhatsapp],['Relacion',p.relacion]]],
-    ['Observancia',[['Abuela materna judia',p.abuelaMaterna],['Orientacion',p.orientacionReligiosa],['Ascendencia',p.ascendencia],['Kashrut',p.kashrut],['Shabat',p.shabat],['Baal teshuva',p.baalTeshuva],['Converso/a',p.converso],['Antecedentes familia',p.antecedentesFamilia],['Templo',p.templo],['Estudio de Tora',p.estudioDeTora],['Kipa',p.kipa],['Tseniut',p.tseniut],['Cubre pelo',p.cubrePelo]]],
-    ['Educacion',[['Profesion',p.profesion],['Primaria',p.primaria],['Secundaria',p.secundaria],['Universidad',p.universidad],['Idiomas',Array.isArray(p.idiomas)?p.idiomas.join(', '):p.idiomas],['Plan de alia',p.planAlia]]],
-    ['Que busca',[['Rango de edad',p.edadDesde&&p.edadHasta?`${p.edadDesde}-${p.edadHasta} anos`:''],['Abierto a hijos',p.abiertoHijos],['Orientacion buscada',Array.isArray(p.orientacionBuscada)?p.orientacionBuscada.join(', '):p.orientacionBuscada],['Dealbreakers',p.dealbreakers],['Persona ideal',p.personaIdeal],['Notas',p.notasExtra]]],
+    ['Educacion',[['Profesion',p.profesion],['Universidad',p.universidad],['Idiomas',Array.isArray(p.idiomas)?p.idiomas.join(', '):p.idiomas],['Plan de alia',p.planAlia]]],
+    ['Que busca',[['Rango de edad',p.edadDesde&&p.edadHasta?`${p.edadDesde}-${p.edadHasta} anos`:''],['Abierto a hijos',p.abiertoHijos],['Orientacion buscada',Array.isArray(p.orientacionBuscada)?p.orientacionBuscada.join(', '):p.orientacionBuscada],['Relocate',p.relocate],['Dealbreakers',p.dealbreakers],['Persona ideal',p.personaIdeal],['Notas',p.notasExtra]]],
   ];
+
+  const obsHtml=`<div class="psec">Observancia</div>
+    <div class="obs-visual">
+      <div class="obs-orient-row">${obsBadge('🌿','Orientacion',p.orientacionReligiosa,'obs-relig')}${obsBadge('🫂','Ascendencia',p.ascendencia,'')}${obsBadge('👵','Abuela materna',p.abuelaMaterna,p.abuelaMaterna==='Si'?'obs-high':'obs-low')}</div>
+      <div class="obs-badges-row">
+        ${kashLevel?`<div class="obs-badge obs-kash"><span class="obs-icon">${kashIcons[kashLevel]}</span><div class="obs-info"><div class="obs-label">Kashrut</div><div class="obs-val">${p.kashrut}</div>${[1,2,3].map(i=>`<span class="obs-pip" style="background:${i<=kashLevel?'#c5a84a':'var(--gray-200)'}"></span>`).join('')}</div></div>`:''}
+        ${shabLevel?`<div class="obs-badge obs-shab"><span class="obs-icon">${shabIcons[shabLevel]}</span><div class="obs-info"><div class="obs-label">Shabat</div><div class="obs-val">${p.shabat}</div>${[1,2,3].map(i=>`<span class="obs-pip" style="background:${i<=shabLevel?'#1a4080':'var(--gray-200)'}"></span>`).join('')}</div></div>`:''}
+        ${p.kipa?`<div class="obs-badge obs-kipa"><span class="obs-icon">🧢</span><div class="obs-info"><div class="obs-label">Kipa</div><div class="obs-val">${p.kipa}</div></div></div>`:''}
+        ${p.templo?`<div class="obs-badge"><span class="obs-icon">🕍</span><div class="obs-info"><div class="obs-label">Templo</div><div class="obs-val">${p.templo}</div></div></div>`:''}
+        ${p.estudioDeTora?`<div class="obs-badge"><span class="obs-icon">📖</span><div class="obs-info"><div class="obs-label">Estudio Tora</div><div class="obs-val">${p.estudioDeTora}</div></div></div>`:''}
+        ${p.baalTeshuva&&p.baalTeshuva!=='No'?`<div class="obs-badge obs-high"><span class="obs-icon">↩️</span><div class="obs-info"><div class="obs-label">Baal Teshuva</div><div class="obs-val">${p.baalTeshuva}</div></div></div>`:''}
+        ${p.converso&&p.converso!=='No'?`<div class="obs-badge obs-mid"><span class="obs-icon">📜</span><div class="obs-info"><div class="obs-label">Converso/a</div><div class="obs-val">${p.converso}</div></div></div>`:''}
+      </div>
+      ${esMujer&&(tsenLevel||peloLevel)?`<div class="obs-tsen-row">
+        <div class="obs-tsen-label">Tzniut y vestimenta</div>
+        <div class="obs-tsen-items">
+          ${tsenLevel?`<div class="obs-tsen-item"><div class="obs-tsen-icon">👗</div><div>${tsenBar(tsenLevel,'Tseniut')}</div></div>`:''}
+          ${peloLevel?`<div class="obs-tsen-item"><div class="obs-tsen-icon">🧕</div><div>${tsenBar(peloLevel,'Cubre pelo')}</div></div>`:''}
+        </div>
+      </div>`:''}
+      ${esHombre&&(bTsenLevel||bPeloLevel)?`<div class="obs-tsen-row">
+        <div class="obs-tsen-label">Lo que busca</div>
+        <div class="obs-tsen-items">
+          ${bTsenLevel?`<div class="obs-tsen-item"><div class="obs-tsen-icon">👗</div><div>${tsenBar(bTsenLevel,'Busca tseniut')}</div></div>`:''}
+          ${bPeloLevel?`<div class="obs-tsen-item"><div class="obs-tsen-icon">🧕</div><div>${tsenBar(bPeloLevel,'Busca cubre pelo')}</div></div>`:''}
+        </div>
+      </div>`:''}
+      ${p.refRabNombre||p.refRabTel?`<div class="obs-ref-row"><span class="obs-ref-icon">🕎</span><div><div class="obs-label">Ref. rabínica</div><div class="obs-val">${[p.refRabNombre,p.refRabTel].filter(Boolean).join(' · ')}</div></div></div>`:''}
+    </div>`;
+
   // Historial de la persona
   const profileId=p.id||String(idx);
   const hist=(STATE.historial&&STATE.historial[profileId])||[];
@@ -1809,7 +1958,7 @@ function openProfile(idx){
     return other.foto?'<img class="hist-av" src="'+other.foto+'">'  :'<div class="hist-av-ph">👤</div>';
   }
 
-  document.getElementById('pmGrid').innerHTML=secs.map(([s,fs])=>`
+  document.getElementById('pmGrid').innerHTML=obsHtml+secsText.map(([s,fs])=>`
     <div class="psec">${s}</div>
     <div class="pgrid">${fs.filter(([,v])=>v&&v!=='No se').map(([k,v])=>`<div class="pf"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>`).join('');
   // Mostrar historial
@@ -1881,7 +2030,7 @@ function selO(opts,val){const nv=normStr(val);return'<option value="">—</optio
 
 let editIdx=null;
 function openEdit(idx){
-  editIdx=idx;const p=allP[idx];
+  editIdx=idx;efFotoData=null;const p=allP[idx];
   const{falt}=calcComp(p);const fk=new Set(falt.map(f=>f.k));
   const mc=(k)=>fk.has(k)?'ef-field missing':'ef-field';
   document.getElementById('emName').textContent=`Editar - ${p.nombre||''}`;
@@ -1898,10 +2047,16 @@ function openEdit(idx){
     <div class="ef-field"><label>Ciudad</label><input id="ef-region" value="${p.regionProvincia||''}"></div>
     <div class="ef-field"><label>Barrio</label><input id="ef-barrio" value="${p.barrioZona||''}"></div>
     <div class="${mc('altura')}"><label>Altura</label><select id="ef-altura">${selO(['Bajo/a','Mediano/a','Alto/a'],p.altura)}</select></div>
-    <div class="ef-field ef-full"><label>Foto (URL)</label>
-      <div style="display:flex;gap:8px;align-items:flex-start;margin-top:4px">
-        <input id="ef-foto" value="${p.foto||''}" placeholder="https://lh3.googleusercontent.com/d/..." style="flex:1">
-        ${p.foto?'<img src="'+p.foto+'" style="width:60px;height:60px;object-fit:cover;border-radius:6px;flex-shrink:0" id="ef-foto-prev">':'<div id="ef-foto-prev" style="width:60px;height:60px;background:var(--gray-100);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px">👤</div>'}
+    <div class="ef-field ef-full"><label>Foto</label>
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-top:4px">
+        <div id="efFotoPh" onclick="document.getElementById('efFotoInput').click()" style="width:80px;height:80px;border-radius:10px;background:var(--gray-100);border:2px dashed var(--gray-200);display:${p.foto?'none':'flex'};align-items:center;justify-content:center;font-size:28px;color:var(--gray-400);cursor:pointer;flex-shrink:0;transition:border-color .15s">+</div>
+        <img id="efFotoPreview" src="${p.foto||''}" onclick="document.getElementById('efFotoInput').click()" style="width:80px;height:80px;border-radius:10px;object-fit:cover;border:2px solid var(--gray-200);display:${p.foto?'block':'none'};cursor:pointer;flex-shrink:0">
+        <input type="file" id="efFotoInput" accept="image/*" style="display:none" onchange="previewEfFoto(this)">
+        <input type="hidden" id="ef-foto" value="${p.foto||''}">
+        <div style="display:flex;flex-direction:column;gap:4px;padding-top:4px">
+          <span style="font-size:11px;color:var(--gray-500)">Clic para cambiar la foto</span>
+          ${p.foto?'<button type="button" onclick="clearEfFoto()" style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;text-align:left;padding:0">✕ Quitar foto</button>':''}
+        </div>
       </div>
     </div>
     <div class="ef-field"><label>Contacto nombre</label><input id="ef-cNombre" value="${p.contactoNombre||''}"></div>
@@ -1920,6 +2075,8 @@ function openEdit(idx){
     <div class="ef-field"><label>Kipa</label><select id="ef-kipa">${selO(['Si, siempre','Solo en el templo / ocasiones especiales','No'],p.kipa)}</select></div>
     <div class="ef-field"><label>Tseniut</label><select id="ef-tsen">${selO(['Si','Parcial','No'],p.tseniut)}</select></div>
     <div class="ef-field"><label>Cubre pelo</label><select id="ef-pelo">${selO(['Si','No','Parcialmente','Posiblemente'],p.cubrePelo)}</select></div>
+    <div class="ef-field"><label>Ref Rab Nombre</label><input id="ef-refRabNombre" value="${p.refRabNombre||''}"></div>
+    <div class="ef-field"><label>Ref Rab Tel</label><input id="ef-refRabTel" value="${p.refRabTel||''}"></div>
     <div class="ef-sec">Educacion</div>
     <div class="${mc('profesion')}"><label>Profesion</label><input id="ef-prof" value="${p.profesion||''}"></div>
     <div class="ef-field"><label>Universidad</label><input id="ef-univ" value="${p.universidad||''}"></div>
@@ -1930,25 +2087,64 @@ function openEdit(idx){
     <div class="ef-field"><label>Edad hasta</label><input id="ef-eH" type="number" value="${p.edadHasta||''}"></div>
     <div class="${mc('abiertoHijos')}"><label>Abierto a hijos</label><select id="ef-abhijos">${selO(['Si','No','Depende'],p.abiertoHijos)}</select></div>
     <div class="${mc('orientacionBuscada')} ef-full"><label>Orientacion buscada (por coma)</label><input id="ef-ob" value="${Array.isArray(p.orientacionBuscada)?p.orientacionBuscada.join(', '):(p.orientacionBuscada||'')}"></div>
+    <div class="ef-field"><label>Busca Tseniut</label><select id="ef-buscaTsen">${selO(['Sí','Parcial','No'],p.buscaTseniut)}</select></div>
+    <div class="ef-field"><label>Busca Cubre Pelo</label><select id="ef-buscaPelo">${selO(['Sí','No','Parcialmente','Posiblemente'],p.buscaCubrePelo)}</select></div>
+    ${p.paisResidencia==='Estados Unidos'?`<div class="ef-field"><label>Relocate (dentro de USA)</label><select id="ef-relocate">${selO(['Si','No','Quizas'],p.relocate)}</select></div>`:'<input type="hidden" id="ef-relocate" value="">'}
     <div class="${mc('dealbreakers')} ef-full"><label>Dealbreakers</label><textarea id="ef-deal">${p.dealbreakers||''}</textarea></div>
     <div class="${mc('personaIdeal')} ef-full"><label>Persona ideal</label><textarea id="ef-ideal">${p.personaIdeal||''}</textarea></div>
     <div class="ef-field ef-full"><label>Notas</label><textarea id="ef-notas">${p.notasExtra||''}</textarea></div>`;
   openOv('ovEdit');
 }
 function gv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+let efFotoData=null; // {data, mimeType, nombre} si se subió nueva foto
+function previewEfFoto(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    efFotoData={data:e.target.result.split(',')[1],mimeType:file.type,nombre:file.name};
+    const ph=document.getElementById('efFotoPh');
+    const prev=document.getElementById('efFotoPreview');
+    if(ph)ph.style.display='none';
+    if(prev){prev.src=e.target.result;prev.style.display='block';}
+  };
+  reader.readAsDataURL(file);
+}
+function clearEfFoto(){
+  efFotoData=null;
+  const ph=document.getElementById('efFotoPh');
+  const prev=document.getElementById('efFotoPreview');
+  const hidden=document.getElementById('ef-foto');
+  if(ph)ph.style.display='flex';
+  if(prev){prev.src='';prev.style.display='none';}
+  if(hidden)hidden.value='';
+  const inp=document.getElementById('efFotoInput');
+  if(inp)inp.value='';
+}
 async function saveEdit(){
   const p=allP[editIdx];
-  const u={nombre:gv('ef-nombre'),edad:gv('ef-edad'),sexo:gv('ef-sexo'),estadoCivil:gv('ef-estado'),hijos:gv('ef-hijos'),hijosDetalle:gv('ef-hijosD'),nacionalidad:gv('ef-nac'),paisResidencia:gv('ef-pais'),regionProvincia:gv('ef-region'),barrioZona:gv('ef-barrio'),altura:gv('ef-altura'),foto:gv('ef-foto')||allP[editIdx].foto||'',contactoNombre:gv('ef-cNombre'),contactoWhatsapp:gv('ef-cWA'),abuelaMaterna:gv('ef-abuela'),orientacionReligiosa:gv('ef-relig'),ascendencia:gv('ef-asc'),kashrut:gv('ef-kash'),shabat:gv('ef-shab'),baalTeshuva:gv('ef-bt'),converso:gv('ef-conv'),antecedentesFamilia:gv('ef-ant'),templo:gv('ef-templo'),estudioDeTora:gv('ef-tora'),kipa:gv('ef-kipa'),tseniut:gv('ef-tsen'),cubrePelo:gv('ef-pelo'),profesion:gv('ef-prof'),universidad:gv('ef-univ'),idiomas:gv('ef-idiomas').split(',').map(s=>s.trim()).filter(Boolean),planAlia:gv('ef-alia'),edadDesde:gv('ef-eD'),edadHasta:gv('ef-eH'),abiertoHijos:gv('ef-abhijos'),orientacionBuscada:gv('ef-ob').split(',').map(s=>s.trim()).filter(Boolean),dealbreakers:gv('ef-deal'),personaIdeal:gv('ef-ideal'),notasExtra:gv('ef-notas')};
-  Object.assign(allP[editIdx],u);
+  // fotoActual: siempre string URL (nunca objeto). Si allP tiene un objeto guardado localmente, lo ignoramos.
+  const fotoActualStr=typeof allP[editIdx].foto==='string'?allP[editIdx].foto:'';
+  const fotoHidden=gv('ef-foto'); // string URL del hidden input
+  const fotoActual=fotoHidden||fotoActualStr;
+  const u={nombre:gv('ef-nombre'),edad:gv('ef-edad'),sexo:gv('ef-sexo'),estadoCivil:gv('ef-estado'),hijos:gv('ef-hijos'),hijosDetalle:gv('ef-hijosD'),nacionalidad:gv('ef-nac'),paisResidencia:gv('ef-pais'),regionProvincia:gv('ef-region'),barrioZona:gv('ef-barrio'),altura:gv('ef-altura'),foto:efFotoData||fotoActual,contactoNombre:gv('ef-cNombre'),contactoWhatsapp:gv('ef-cWA'),abuelaMaterna:gv('ef-abuela'),orientacionReligiosa:gv('ef-relig'),ascendencia:gv('ef-asc'),kashrut:gv('ef-kash'),shabat:gv('ef-shab'),baalTeshuva:gv('ef-bt'),converso:gv('ef-conv'),antecedentesFamilia:gv('ef-ant'),templo:gv('ef-templo'),estudioDeTora:gv('ef-tora'),kipa:gv('ef-kipa'),tseniut:gv('ef-tsen'),cubrePelo:gv('ef-pelo'),refRabNombre:gv('ef-refRabNombre'),refRabTel:gv('ef-refRabTel'),profesion:gv('ef-prof'),universidad:gv('ef-univ'),idiomas:gv('ef-idiomas').split(',').map(s=>s.trim()).filter(Boolean),planAlia:gv('ef-alia'),edadDesde:gv('ef-eD'),edadHasta:gv('ef-eH'),abiertoHijos:gv('ef-abhijos'),orientacionBuscada:gv('ef-ob').split(',').map(s=>s.trim()).filter(Boolean),buscaTseniut:gv('ef-buscaTsen'),buscaCubrePelo:gv('ef-buscaPelo'),relocate:gv('ef-relocate'),dealbreakers:gv('ef-deal'),personaIdeal:gv('ef-ideal'),notasExtra:gv('ef-notas')};
+  // actualizar local: si hay foto nueva, mantener URL previa hasta que el backend responda con la definitiva
+  Object.assign(allP[editIdx],{...u,foto:fotoActual});
   const btn=document.querySelector('#ovEdit .btn-gold');
   if(btn){btn.textContent='Guardando...';btn.disabled=true;}
+  let guardadoOk=false;
   try{
-    const resp=await fetch(SCRIPT,{method:'POST',body:JSON.stringify({action:'updateProfile',token:SESSION_TOKEN,id:p.id,rowNum:p._rowNum,profile:u}),redirect:'follow'});
+    let body;
+    try{body=JSON.stringify({action:'updateProfile',token:SESSION_TOKEN,id:p.id,rowNum:p._rowNum,profile:u});}
+    catch(e2){console.error('stringify error',e2);alert('Error al preparar los datos: '+e2.message);if(btn){btn.textContent='Guardar cambios';btn.disabled=false;}return;}
+    const resp=await fetch(SCRIPT,{method:'POST',body,redirect:'follow'});
     const data=await resp.json().catch(()=>({}));
     if(data&&data.ok===false){alert('Error al guardar: '+(data.error||'desconocido'));}
-  }catch(e){console.error('saveEdit error',e);alert('Error de red al guardar.');}
+    else{guardadoOk=true;if(data&&data.foto)allP[editIdx].foto=data.foto;}
+  }catch(e){console.error('saveEdit error',e);alert('Error al guardar: '+(e&&e.message?e.message:'Error de red'));}
   if(btn){btn.textContent='Guardar cambios';btn.disabled=false;}
-  closeOv('ovEdit');updateStats();renderProfiles();renderRecent();
+  efFotoData=null;
+  if(guardadoOk){closeOv('ovEdit');updateStats();renderProfiles();renderRecent();}
 }
 
 function openHist(idx){
@@ -1988,28 +2184,143 @@ function openNuevoPerfil(){
     <div class="ef-sec" style="margin-top:0">⚡ Carga rápida</div>
     <div class="ef-field"><label>Nombre completo ✦</label><input id="np-nombre" placeholder="Nombre y apellido"></div>
     <div class="ef-field"><label>Edad ✦</label><input id="np-edad" type="number" placeholder="28"></div>
-    <div class="ef-field"><label>Sexo ✦</label><select id="np-sexo">${selO(['Femenino','Masculino'],'')}</select></div>
-    <div class="ef-field"><label>País residencia ✦</label><input id="np-pais" placeholder="Argentina"></div>
-    <div class="ef-field"><label>Orientación religiosa ✦</label><select id="np-relig">${selO(RELIG,'')}</select></div>
-    <div class="ef-field"><label>Kashrut ✦</label><select id="np-kash">${selO(['Nunca','En casa','Siempre','Parcialmente'],'')}</select></div>
-    <div class="ef-field"><label>Shabat ✦</label><select id="np-shab">${selO(['Nada','Kidush y algunos preceptos','Completo'],'')}</select></div>
-    <div class="ef-field"><label>Idiomas ✦ <span style="font-weight:400;text-transform:none">(separados por coma)</span></label><input id="np-idiomas" placeholder="Español, Hebreo"></div>
-    <div class="ef-field"><label>Estado civil ✦</label><select id="np-estado">${selO(['Soltero/a','Divorciado/a','Viudo/a'],'')}</select></div>
-    <div class="ef-field"><label>Abuela materna judía ✦</label><select id="np-abuela">${selO(['Si','No','No se'],'')}</select></div>
-    <div class="ef-field"><label>Hijos ✦</label><select id="np-hijos">${selO(['No','Si'],'')}</select></div>
+    <div class="np-chips-wrap">
+      <div class="np-chips-label">Sexo ✦</div>
+      <div class="np-chips">
+        <button type="button" class="np-chip" data-group="sexo" data-val="Femenino" onclick="npSelectChip(this);npActualizarChips()">Femenino</button>
+        <button type="button" class="np-chip" data-group="sexo" data-val="Masculino" onclick="npSelectChip(this);npActualizarChips()">Masculino</button>
+      </div>
+      <input type="hidden" id="np-sexo" value="">
+    </div>
+    <div class="np-radio-wrap">
+      <div class="np-radio-label">País residencia ✦</div>
+      <div class="np-radio-list" id="radioPais">
+        ${['Argentina','Israel','Estados Unidos','Uruguay','Brasil','México','España','Chile','Colombia','Venezuela','Paraguay','Bolivia','Perú','Panamá','Francia','Canadá','Australia'].map(p=>`<label class="np-radio-opt" onclick="npSelectRadio(this,'np-pais')"><input type="radio" name="np-pais" value="${p}">${p}</label>`).join('')}
+      </div>
+      <input type="hidden" id="np-pais" value="">
+    </div>
+    <div class="np-radio-wrap" id="npEstadoUSA" style="display:none">
+      <div class="np-radio-label">Estado (USA) ✦</div>
+      <div class="np-radio-list" id="radioEstado">
+        ${['Alabama','Alaska','Arizona','Arkansas','California','Carolina del Norte','Carolina del Sur','Colorado','Connecticut','Dakota del Norte','Dakota del Sur','Delaware','Florida','Georgia','Hawái','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Luisiana','Maine','Maryland','Massachusetts','Míchigan','Minnesota','Misisipi','Misuri','Montana','Nebraska','Nevada','Nueva Hampshire','Nueva Jersey','Nueva York','Nuevo México','Ohio','Oklahoma','Oregón','Pensilvania','Rhode Island','Tennessee','Texas','Utah','Vermont','Virginia','Virginia Occidental','Washington','Wisconsin','Wyoming'].map(e=>`<label class="np-radio-opt" onclick="npSelectRadio(this,'np-region')"><input type="radio" name="np-region" value="${e}">${e}</label>`).join('')}
+      </div>
+      <input type="hidden" id="np-region" value="">
+    </div>
+    <div class="np-radio-wrap">
+      <div class="np-radio-label">Orientación religiosa ✦</div>
+      <div class="np-radio-list" id="radioRelig">
+        ${RELIG.map(r=>`<label class="np-radio-opt" onclick="npSelectRadio(this,'np-relig')"><input type="radio" name="np-relig" value="${r}">${r}</label>`).join('')}
+      </div>
+      <input type="hidden" id="np-relig" value="">
+    </div>
+    <div class="np-chips-wrap">
+      <div class="np-chips-label">Kashrut ✦</div>
+      <div class="np-chips">
+        <button type="button" class="np-chip" data-group="kash" data-val="Nunca" onclick="npSelectChip(this)">Nunca</button>
+        <button type="button" class="np-chip" data-group="kash" data-val="En casa" onclick="npSelectChip(this)">En casa</button>
+        <button type="button" class="np-chip" data-group="kash" data-val="Siempre" onclick="npSelectChip(this)">Siempre</button>
+        <button type="button" class="np-chip" data-group="kash" data-val="Parcialmente" onclick="npSelectChip(this)">Parcialmente</button>
+      </div>
+      <input type="hidden" id="np-kash" value="">
+    </div>
+    <div class="np-chips-wrap">
+      <div class="np-chips-label">Shabat ✦</div>
+      <div class="np-chips">
+        <button type="button" class="np-chip" data-group="shab" data-val="Nada" onclick="npSelectChip(this)">Nada</button>
+        <button type="button" class="np-chip" data-group="shab" data-val="Kidush y algunos preceptos" onclick="npSelectChip(this)">Kidush y algunos preceptos</button>
+        <button type="button" class="np-chip" data-group="shab" data-val="Completo" onclick="npSelectChip(this)">Completo</button>
+      </div>
+      <input type="hidden" id="np-shab" value="">
+    </div>
+    <div class="np-radio-wrap">
+      <div class="np-radio-label">Idiomas ✦ <span style="font-weight:400;text-transform:none;font-size:9px">(seleccioná todos los que habla)</span></div>
+      <div class="np-radio-list" id="radioIdiomas">
+        ${['Español','Hebreo','Inglés','Francés','Portugués','Ruso','Árabe','Alemán','Italiano','Idish','Ladino','Húngaro','Rumano','Turco'].map(i=>`<label class="np-radio-opt np-multi" onclick="npToggleIdioma(this)"><input type="checkbox" value="${i}">${i}</label>`).join('')}
+      </div>
+      <input type="hidden" id="np-idiomas" value="">
+    </div>
+    <div class="np-chips-wrap">
+      <div class="np-chips-label">Estado civil ✦</div>
+      <div class="np-chips">
+        <button type="button" class="np-chip" data-group="estado" data-val="Soltero/a" onclick="npSelectChip(this)">Soltero/a</button>
+        <button type="button" class="np-chip" data-group="estado" data-val="Divorciado/a" onclick="npSelectChip(this)">Divorciado/a</button>
+        <button type="button" class="np-chip" data-group="estado" data-val="Viudo/a" onclick="npSelectChip(this)">Viudo/a</button>
+      </div>
+      <input type="hidden" id="np-estado" value="">
+    </div>
+    <div class="np-chips-wrap">
+      <div class="np-chips-label">Abuela materna judía ✦</div>
+      <div class="np-chips">
+        <button type="button" class="np-chip" data-group="abuela" data-val="Si" onclick="npSelectChip(this)">Si</button>
+        <button type="button" class="np-chip" data-group="abuela" data-val="No" onclick="npSelectChip(this)">No</button>
+        <button type="button" class="np-chip" data-group="abuela" data-val="No se" onclick="npSelectChip(this)">No se</button>
+      </div>
+      <input type="hidden" id="np-abuela" value="">
+    </div>
+    <div class="np-chips-wrap">
+      <div class="np-chips-label">Hijos ✦</div>
+      <div class="np-chips">
+        <button type="button" class="np-chip" data-group="hijos" data-val="No" onclick="npSelectChip(this)">No</button>
+        <button type="button" class="np-chip" data-group="hijos" data-val="Si" onclick="npSelectChip(this)">Si</button>
+      </div>
+      <input type="hidden" id="np-hijos" value="">
+    </div>
     <div class="ef-field"><label>Nombre del contacto ✦</label><input id="np-cnombre" placeholder="Quien lo/la recomienda"></div>
     <div class="ef-field"><label>WhatsApp del contacto</label><input id="np-wa" placeholder="+54 11..."></div>
     <div class="ef-sec" style="margin-top:.6rem">Qué busca</div>
     <div class="ef-field"><label>Edad desde ✦</label><input id="np-eD" type="number" placeholder="22"></div>
     <div class="ef-field"><label>Edad hasta ✦</label><input id="np-eH" type="number" placeholder="35"></div>
-    <div class="ef-field"><label>Orientación buscada ✦</label><select id="np-obuscada">${selO(RELIG,'')}</select></div>
+    <div class="np-radio-wrap">
+      <div class="np-radio-label">Orientación buscada ✦</div>
+      <div class="np-radio-list" id="radioObuscada">
+        ${RELIG.map(r=>`<label class="np-radio-opt" onclick="npSelectRadio(this,'np-obuscada')"><input type="radio" name="np-obuscada" value="${r}">${r}</label>`).join('')}
+      </div>
+      <input type="hidden" id="np-obuscada" value="">
+    </div>
+    <div class="np-chips-wrap" id="npChipsTsen" style="display:none">
+      <div class="np-chips-label">Tseniut ✦</div>
+      <div class="np-chips" id="chips-tsen">
+        <button type="button" class="np-chip" data-group="tsen" data-val="Si" onclick="npSelectChip(this)">Si</button>
+        <button type="button" class="np-chip" data-group="tsen" data-val="Parcial" onclick="npSelectChip(this)">Parcial</button>
+        <button type="button" class="np-chip" data-group="tsen" data-val="No" onclick="npSelectChip(this)">No</button>
+      </div>
+      <input type="hidden" id="np-tsen" value="">
+    </div>
+    <div class="np-chips-wrap" id="npChipsPelo" style="display:none">
+      <div class="np-chips-label">Cubre pelo ✦</div>
+      <div class="np-chips" id="chips-pelo">
+        <button type="button" class="np-chip" data-group="pelo" data-val="Si" onclick="npSelectChip(this)">Si</button>
+        <button type="button" class="np-chip" data-group="pelo" data-val="No" onclick="npSelectChip(this)">No</button>
+        <button type="button" class="np-chip" data-group="pelo" data-val="Parcialmente" onclick="npSelectChip(this)">Parcialmente</button>
+        <button type="button" class="np-chip" data-group="pelo" data-val="Posiblemente" onclick="npSelectChip(this)">Posiblemente</button>
+      </div>
+      <input type="hidden" id="np-pelo" value="">
+    </div>
+    <div class="np-chips-wrap" id="npChipsBuscaTsen" style="display:none">
+      <div class="np-chips-label">¿Busca tseniut en ella? ✦</div>
+      <div class="np-chips" id="chips-buscaTsen">
+        <button type="button" class="np-chip" data-group="buscaTsen" data-val="Sí" onclick="npSelectChip(this)">Sí</button>
+        <button type="button" class="np-chip" data-group="buscaTsen" data-val="Parcial" onclick="npSelectChip(this)">Parcial</button>
+        <button type="button" class="np-chip" data-group="buscaTsen" data-val="No" onclick="npSelectChip(this)">No</button>
+      </div>
+      <input type="hidden" id="np-buscaTsen" value="">
+    </div>
+    <div class="np-chips-wrap" id="npChipsBuscaPelo" style="display:none">
+      <div class="np-chips-label">¿Busca que ella cubra el pelo? ✦</div>
+      <div class="np-chips" id="chips-buscaPelo">
+        <button type="button" class="np-chip" data-group="buscaPelo" data-val="Sí" onclick="npSelectChip(this)">Sí</button>
+        <button type="button" class="np-chip" data-group="buscaPelo" data-val="No" onclick="npSelectChip(this)">No</button>
+        <button type="button" class="np-chip" data-group="buscaPelo" data-val="Parcialmente" onclick="npSelectChip(this)">Parcialmente</button>
+        <button type="button" class="np-chip" data-group="buscaPelo" data-val="Posiblemente" onclick="npSelectChip(this)">Posiblemente</button>
+      </div>
+      <input type="hidden" id="np-buscaPelo" value="">
+    </div>
     <button type="button" class="np-mas-btn" id="npMasBtn" onclick="toggleNpExtra()">
       <i class="np-mas-arrow">▶</i> Agregar más datos
     </button>
     <div class="np-extra-panel" id="npExtraPanel">
       <div class="ef-sec">Más datos personales</div>
       <div class="ef-field"><label>Nacionalidad</label><input id="np-nac" placeholder="Argentina"></div>
-      <div class="ef-field"><label>Ciudad / Provincia</label><input id="np-region" placeholder="CABA"></div>
       <div class="ef-field"><label>Barrio</label><input id="np-barrio" placeholder="Palermo"></div>
       <div class="ef-field"><label>Altura</label><select id="np-altura">${selO(['Bajo/a','Mediano/a','Alto/a'],'')}</select></div>
       <div class="ef-sec">Observancia</div>
@@ -2038,6 +2349,54 @@ function toggleNpExtra(){
   btn.innerHTML=isOpen
     ?'<i class="np-mas-arrow" style="transition:none">▼</i> Menos datos'
     :'<i class="np-mas-arrow" style="transition:none">▶</i> Agregar más datos';
+}
+function npSelectChip(btn){
+  const group=btn.dataset.group;
+  document.querySelectorAll('.np-chip[data-group="'+group+'"]').forEach(c=>c.classList.remove('selected'));
+  btn.classList.add('selected');
+  const el=document.getElementById('np-'+group);
+  if(el)el.value=btn.dataset.val;
+}
+function npSelectRadio(label,hiddenId){
+  const list=label.closest('.np-radio-list');
+  if(list)list.querySelectorAll('.np-radio-opt').forEach(l=>l.classList.remove('selected'));
+  label.classList.add('selected');
+  const radio=label.querySelector('input[type=radio]');
+  const el=document.getElementById(hiddenId);
+  if(radio&&el)el.value=radio.value;
+  // Mostrar estado USA si corresponde
+  if(hiddenId==='np-pais'){
+    const estadoWrap=document.getElementById('npEstadoUSA');
+    if(estadoWrap){
+      const esUSA=radio&&radio.value==='Estados Unidos';
+      estadoWrap.style.display=esUSA?'':'none';
+      if(!esUSA){
+        // Limpiar selección de estado
+        const regionEl=document.getElementById('np-region');
+        if(regionEl)regionEl.value='';
+        const radioList=document.getElementById('radioEstado');
+        if(radioList)radioList.querySelectorAll('.np-radio-opt').forEach(l=>l.classList.remove('selected'));
+      }
+    }
+  }
+}
+function npToggleIdioma(label){
+  label.classList.toggle('selected');
+  const cb=label.querySelector('input[type=checkbox]');
+  if(cb)cb.checked=!cb.checked;
+  const seleccionados=Array.from(document.querySelectorAll('#radioIdiomas .np-multi.selected'))
+    .map(l=>l.querySelector('input').value);
+  const el=document.getElementById('np-idiomas');
+  if(el)el.value=seleccionados.join(', ');
+}
+function npActualizarChips(){
+  const sexo=document.getElementById('np-sexo')?document.getElementById('np-sexo').value:'';
+  const esMujer=sexo==='Femenino';
+  const esHombre=sexo==='Masculino';
+  document.getElementById('npChipsTsen').style.display=esMujer?'':'none';
+  document.getElementById('npChipsPelo').style.display=esMujer?'':'none';
+  document.getElementById('npChipsBuscaTsen').style.display=esHombre?'':'none';
+  document.getElementById('npChipsBuscaPelo').style.display=esHombre?'':'none';
 }
 function previewNpFoto(input){
   const file=input.files[0];if(!file)return;
@@ -2075,9 +2434,9 @@ async function saveNuevoPerfil(){
     const el=document.getElementById(f.id);
     if(!el)return;
     const v=el.value.trim();
-    const wrap=el.closest('.ef-field');
-    if(!v){faltantes.push(f.label);if(wrap)wrap.classList.add('missing');}
-    else{if(wrap)wrap.classList.remove('missing');}
+    const wrap=el.closest('.ef-field')||el.closest('.np-chips-wrap')||el.closest('.np-radio-wrap');
+    if(!v){faltantes.push(f.label);if(wrap)wrap.style.outline='1.5px solid #c0392b';}
+    else{if(wrap)wrap.style.outline='';}
   });
   let warnEl=document.getElementById('npWarn');
   if(faltantes.length>0){
@@ -2117,6 +2476,7 @@ async function saveNuevoPerfil(){
     antecedentesFamilia:'',
     templo:gv('np-templo')||'',
     estudioDeTora:'',kipa:'',tseniut:'',cubrePelo:'',
+    refRabNombre:'',refRabTel:'',
     profesion:gv('np-prof')||'',
     primaria:'',secundaria:'',
     universidad:gv('np-univ')||'',
@@ -2127,6 +2487,8 @@ async function saveNuevoPerfil(){
     edadHasta:gv('np-eH'),
     abiertoHijos:gv('np-abhijos')||'',
     orientacionBuscada:ob?[ob]:[],
+    buscaTseniut:'',buscaCubrePelo:'',
+    relocate:'',
     dealbreakers:gv('np-deal')||'',
     personaIdeal:gv('np-ideal')||'',
     notasExtra:gv('np-notas')||''
@@ -2288,18 +2650,19 @@ function toggleSpec(id,val,el){
 function calcScore(p, c) {
   let ganado=0, total=0;
 
-  // 1. Orientación religiosa coincide (más importante) — peso 20
-  total+=20;
-  const rP=RELIG_ORD.indexOf(p.orientacionReligiosa), rC=RELIG_ORD.indexOf(c.orientacionReligiosa);
-  if(rP!==-1&&rC!==-1){const d=Math.abs(rP-rC);ganado+=d===0?20:d===1?12:d===2?5:0;}
-
-  // 2. Cada uno busca la orientación del otro — peso 15 c/u
+  // 1. Cada uno busca la orientación del otro — peso 15 c/u
   const obP=Array.isArray(p.orientacionBuscada)?p.orientacionBuscada:(p.orientacionBuscada||'').split(',').map(x=>x.trim()).filter(Boolean);
   const obC=Array.isArray(c.orientacionBuscada)?c.orientacionBuscada:(c.orientacionBuscada||'').split(',').map(x=>x.trim()).filter(Boolean);
   const pBoc=obP.includes(c.orientacionReligiosa);
   const cBop=obC.includes(p.orientacionReligiosa);
   total+=15; if(pBoc)ganado+=15;
   total+=15; if(cBop)ganado+=15;
+
+  // 2. Orientación religiosa coincide — peso 10 (bajó de 20)
+  total+=10;
+  const rP=RELIG_ORD.indexOf(p.orientacionReligiosa), rC=RELIG_ORD.indexOf(c.orientacionReligiosa);
+  if(pBoc&&cBop){ganado+=10;}
+  else if(rP!==-1&&rC!==-1){const d=Math.abs(rP-rC);ganado+=d===0?10:d===1?6:d===2?2:0;}
 
   // 3. Rango de edad — peso 10 c/u, solo si tienen rango definido
   const eP=parseInt(p.edad)||0, eC=parseInt(c.edad)||0;
@@ -2320,7 +2683,6 @@ function calcScore(p, c) {
   total+=8;
   if(p.kashrut&&c.kashrut&&p.kashrut===c.kashrut)ganado+=8;
   else if(p.kashrut&&c.kashrut){
-    // parcial: ambos tienen kashrut aunque distinto nivel
     const kord=['No aplica','En casa','Siempre'];
     const kd=Math.abs(kord.indexOf(p.kashrut)-kord.indexOf(c.kashrut));
     if(kd===1)ganado+=4;
@@ -2335,15 +2697,59 @@ function calcScore(p, c) {
     if(sd===1)ganado+=4;
   }
 
-  // 6. Mismo país — peso 6
-  total+=6;
-  if(p.paisResidencia&&c.paisResidencia&&p.paisResidencia===c.paisResidencia)ganado+=6;
+  // 6. Tseniut — peso 8, solo si él tiene el campo completado y ella también
+  // Hombre: buscaTseniut 'Sí'|'Parcial'|'No'
+  // Mujer: tseniut 'Si'|'Parcial'|'No'
+  const hombre=p.sexo==='Masculino'?p:c.sexo==='Masculino'?c:null;
+  const mujer=p.sexo==='Femenino'||p.sexo==='Mujer'?p:c.sexo==='Femenino'||c.sexo==='Mujer'?c:null;
+  if(hombre&&mujer){
+    const buscaTsen=(hombre.buscaTseniut||'').trim();
+    const practicaTsen=(mujer.tseniut||'').trim();
+    if(buscaTsen!==''&&practicaTsen!==''){
+      total+=8;
+      if(buscaTsen==='Sí'||buscaTsen==='Si'){
+        if(practicaTsen==='Si')ganado+=8;
+        else if(practicaTsen==='Parcial')ganado+=3;
+        // 'No' → 0
+      } else if(buscaTsen==='Parcial'){
+        if(practicaTsen==='Si')ganado+=8;
+        else if(practicaTsen==='Parcial')ganado+=8;
+        else if(practicaTsen==='No')ganado+=3;
+      } else if(buscaTsen==='No'){
+        ganado+=8; // no le importa → siempre suma
+      }
+    }
 
-  // 7. Misma ciudad — peso 4
-  total+=4;
-  if(city(p)&&city(c)&&city(p)===city(c))ganado+=4;
+    // 7. Cubre pelo — peso 8, solo si él tiene el campo completado y ella también
+    // Hombre: buscaCubrePelo 'Sí'|'No'|'Parcialmente'|'Posiblemente'
+    // Mujer: cubrePelo 'Si'|'No'|'Parcialmente'|'Posiblemente'
+    const buscaPelo=(hombre.buscaCubrePelo||'').trim();
+    const peloPractica=(mujer.cubrePelo||'').trim();
+    if(buscaPelo!==''&&peloPractica!==''){
+      total+=8;
+      if(buscaPelo==='Sí'||buscaPelo==='Si'){
+        if(peloPractica==='Si')ganado+=8;
+        else if(peloPractica==='Posiblemente')ganado+=5;
+        else if(peloPractica==='Parcialmente')ganado+=3;
+        // 'No' → 0
+      } else if(buscaPelo==='Posiblemente'){
+        if(peloPractica==='Si')ganado+=8;
+        else if(peloPractica==='Posiblemente')ganado+=8;
+        else if(peloPractica==='Parcialmente')ganado+=5;
+        else if(peloPractica==='No')ganado+=2;
+      } else if(buscaPelo==='Parcialmente'){
+        if(peloPractica==='Si')ganado+=8;
+        else if(peloPractica==='Posiblemente')ganado+=6;
+        else if(peloPractica==='Parcialmente')ganado+=8;
+        else if(peloPractica==='No')ganado+=3;
+      } else if(buscaPelo==='No'){
+        ganado+=8; // no le importa → siempre suma
+      }
+    }
+  }
 
-  // 8. Plan de aliyá — no cuenta en score por defecto
+  // 8. País y ciudad eliminados del score
+  // Relocate (USA) funciona como filtro duro en runFilters/generarSugerencias, no en score
 
   const score=total>0?Math.round((ganado/total)*100):0;
   // Mutuo: ambos se buscan mutuamente por orientación Y rango de edad
@@ -2478,7 +2884,9 @@ function renderCmpTable(p,c,score,esMutuo,labelP,labelC){
   const hijosOk=!(p.abiertoHijos==='No'&&c.hijos==='Si')&&!(c.abiertoHijos==='No'&&p.hijos==='Si');
 
   function row(ok, label, valA, valB){
-    const chk='<span class="cmp-check '+(ok?'cmp-ok':'cmp-no')+'">'+(ok?'&#10003;':'&#10007;')+'</span>';
+    const chk=ok===null
+      ?'<span class="cmp-check" style="color:var(--gray-400)">&#8212;</span>'
+      :'<span class="cmp-check '+(ok?'cmp-ok':'cmp-no')+'">'+(ok?'&#10003;':'&#10007;')+'</span>';
     const vals=valA||valB?'<div class="cmp-vals">'
       +(valA?'<span class="cmp-val-a">'+valA+'</span>':'')
       +(valB?'<span class="cmp-val-b">'+valB+'</span>':'')
@@ -2511,6 +2919,28 @@ function renderCmpTable(p,c,score,esMutuo,labelP,labelC){
     +row(shabOk,'Shabat',p.shabat,c.shabat)
     +row(paisOk,'Mismo pais',p.paisResidencia,c.paisResidencia)
     +row(idiomasOk,'Idioma en comun',iP.join(', '),iC.join(', '))
+    +(()=>{
+      // Fila tseniut/cubre pelo — solo si hay datos relevantes
+      const h2=p.sexo==='Masculino'?p:c.sexo==='Masculino'?c:null;
+      const m2=p.sexo==='Femenino'||p.sexo==='Mujer'?p:c.sexo==='Femenino'||c.sexo==='Mujer'?c:null;
+      if(!h2||!m2)return'';
+      const bt=(h2.buscaTseniut||'').trim(), bp=(h2.buscaCubrePelo||'').trim();
+      const mt=(m2.tseniut||'').trim(), mp=(m2.cubrePelo||'').trim();
+      const tsenOk=!bt||bt==='No'
+        ||(( bt==='Sí'||bt==='Si')&&mt==='Si')
+        ||(bt==='Parcial'&&(mt==='Si'||mt==='Parcial'));
+      const peloOk=!bp||bp==='No'
+        ||((bp==='Sí'||bp==='Si')&&(mp==='Si'||mp==='Posiblemente'))
+        ||((bp==='Posiblemente'||bp==='Parcialmente')&&mp!=='No');
+      const ambosOk=(!bt&&!bp)?null:(tsenOk&&peloOk); // null = sin datos, se muestra gris
+      const valA=labelP==='El'
+        ?((bt?'Tseniut busca: '+bt:'—')+'<br>'+(bp?'Cubre pelo busca: '+bp:'—'))
+        :((mt?'Tseniut: '+mt:'—')+'<br>'+(mp?'Cubre pelo: '+mp:'—'));
+      const valB=labelC==='Ella'
+        ?((mt?'Tseniut: '+mt:'—')+'<br>'+(mp?'Cubre pelo: '+mp:'—'))
+        :((bt?'Tseniut busca: '+bt:'—')+'<br>'+(bp?'Cubre pelo busca: '+bp:'—'));
+      return row(ambosOk,'Tseniut / Cubre pelo',valA,valB);
+    })()
     +'<div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--gray-200)">'
     +'<div style="font-size:10px;font-weight:600;color:#1a5c30;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem">Perfil completo</div>'
     +cmpLine('Orientacion',p.orientacionReligiosa,c.orientacionReligiosa)
@@ -2524,8 +2954,22 @@ function renderCmpTable(p,c,score,esMutuo,labelP,labelC){
     +cmpLine('Templo',p.templo,c.templo)
     +cmpLine('Est. Tora',p.estudioDeTora,c.estudioDeTora)
     +cmpLine('Kipa',p.kipa,c.kipa)
-    +cmpLine('Tseniut',p.tseniut,c.tseniut)
-    +cmpLine('Cubre pelo',p.cubrePelo,c.cubrePelo)
+    +(()=>{
+      const h3=p.sexo==='Masculino'?p:c.sexo==='Masculino'?c:null;
+      const m3=p.sexo==='Femenino'||p.sexo==='Mujer'?p:c.sexo==='Femenino'||c.sexo==='Mujer'?c:null;
+      if(!h3&&!m3)return cmpLine('Tseniut',p.tseniut,c.tseniut)+cmpLine('Cubre pelo',p.cubrePelo,c.cubrePelo);
+      const tsenMujer=m3?m3.tseniut:'';
+      const peloMujer=m3?m3.cubrePelo:'';
+      const buscaTsen=h3?h3.buscaTseniut:'';
+      const buscaPelo=h3?h3.buscaCubrePelo:'';
+      const isHA=h3===p; // hombre es A o B
+      const tsenA=isHA?(buscaTsen?'Busca: '+buscaTsen:''):(tsenMujer||'');
+      const tsenB=isHA?(tsenMujer||''):(buscaTsen?'Busca: '+buscaTsen:'');
+      const peloA=isHA?(buscaPelo?'Busca: '+buscaPelo:''):(peloMujer||'');
+      const peloB=isHA?(peloMujer||''):(buscaPelo?'Busca: '+buscaPelo:'');
+      return (tsenA||tsenB?cmpLine('Tseniut',tsenA,tsenB):'')
+            +(peloA||peloB?cmpLine('Cubre pelo',peloA,peloB):'');
+    })()
     +'<div style="height:.5rem"></div>'
     +cmpLine('Estado civil',p.estadoCivil,c.estadoCivil)
     +cmpLine('Hijos',p.hijos,c.hijos)
@@ -2617,6 +3061,14 @@ function runFilters(){
     // Pais
     if(f.pais?.mode==='igual'){if(!p.paisResidencia||!c.paisResidencia||p.paisResidencia!==c.paisResidencia)return false;}
     if(f.pais?.mode==='spec'&&f.pais.valores.length>0){if(!c.paisResidencia||!f.pais.valores.includes(c.paisResidencia))return false;}
+    // Relocate (filtro duro solo dentro de USA)
+    if(p.paisResidencia==='Estados Unidos'&&c.paisResidencia==='Estados Unidos'){
+      const mismoEstado=p.regionProvincia&&c.regionProvincia&&p.regionProvincia===c.regionProvincia;
+      if(!mismoEstado){
+        const pRel=(p.relocate||'').trim(), cRel=(c.relocate||'').trim();
+        if(!(pRel==='Si'||pRel==='Quizas')||!(cRel==='Si'||cRel==='Quizas'))return false;
+      }
+    }
     // Hijos
     if(f.hijos?.mode==='igual'){
       // Respeta lo que pidió en el form (abiertoHijos)
@@ -3037,6 +3489,16 @@ function generarSugerencias(){
       var mid=m.id||String(m._idx);
       if(_sugOcupado(mid))return;
       if(!h.paisResidencia||!m.paisResidencia||h.paisResidencia!==m.paisResidencia)return;
+      // Filtro relocate: solo aplica dentro de USA — si son de distintos estados, al menos uno debe aceptar relocate
+      if(h.paisResidencia==='Estados Unidos'){
+        var mismoEstado=(h.regionProvincia&&m.regionProvincia&&h.regionProvincia===m.regionProvincia);
+        if(!mismoEstado){
+          var hRel=(h.relocate||'').trim(), mRel=(m.relocate||'').trim();
+          var hPuedeReloc=hRel==='Si'||hRel==='Quizas';
+          var mPuedeReloc=mRel==='Si'||mRel==='Quizas';
+          if(!hPuedeReloc||!mPuedeReloc)return;
+        }
+      }
       var obH=Array.isArray(h.orientacionBuscada)?h.orientacionBuscada:(h.orientacionBuscada||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
       var obM=Array.isArray(m.orientacionBuscada)?m.orientacionBuscada:(m.orientacionBuscada||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
       var hAceptaM=obH.length===0||obH.includes(m.orientacionReligiosa);
